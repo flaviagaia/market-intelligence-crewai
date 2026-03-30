@@ -142,7 +142,7 @@ Ao rodar com a configuração padrão:
 - `segment`: `Mid-market SaaS`
 - `signals_evaluated`: `3`
 - `competitors_evaluated`: `3`
-- `opportunity_score`: `6.75`
+- `opportunity_score`: `6.38`
 
 ## Próximas Evoluções
 

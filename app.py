@@ -37,11 +37,27 @@ if should_run or not BRIEFING_PATH.exists():
 else:
     briefing = json.loads(Path(BRIEFING_PATH).read_text(encoding="utf-8"))
 
+filtered_signals = load_market_signals()
+filtered_signals = filtered_signals[
+    (filtered_signals["sector"] == briefing["sector"])
+    & (filtered_signals["segment"] == briefing["segment"])
+]
+if filtered_signals.empty:
+    filtered_signals = load_market_signals()
+
+filtered_competitors = load_competitors()
+filtered_competitors = filtered_competitors[
+    (filtered_competitors["sector"] == briefing["sector"])
+    & (filtered_competitors["segment"] == briefing["segment"])
+]
+if filtered_competitors.empty:
+    filtered_competitors = load_competitors()
+
 top_metrics = st.columns(4)
 top_metrics[0].metric("Modo de execução", briefing["runtime_mode"])
 top_metrics[1].metric("Agentes definidos", briefing["agent_count"])
 top_metrics[2].metric("Sinais avaliados", briefing["signals_evaluated"])
-top_metrics[3].metric("Opportunity score", briefing["opportunity_score"])
+top_metrics[3].metric("Score de oportunidade", briefing["opportunity_score"])
 
 st.markdown("### Arquitetura multiagente")
 st.markdown(
@@ -87,9 +103,9 @@ with col1:
 with col2:
     st.subheader("Base usada no MVP")
     st.write("Sinais de mercado")
-    st.dataframe(load_market_signals(), use_container_width=True, height=260)
+    st.dataframe(filtered_signals, use_container_width=True, height=260)
     st.write("Concorrentes")
-    st.dataframe(load_competitors(), use_container_width=True, height=220)
+    st.dataframe(filtered_competitors, use_container_width=True, height=220)
 
 st.subheader("Artefato persistido")
 st.code(Path(BRIEFING_PATH).read_text(encoding="utf-8"), language="json")
