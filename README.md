@@ -52,7 +52,7 @@ O pipeline foi estruturado para simular uma `crew` analítica com decomposição
 4. `executive consolidation`
    - transforma os outputs em recomendação, resumo e próximos passos
 5. `artifact persistence`
-   - salva o briefing em [market_briefing.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/data/processed/market_briefing.json)
+   - salva o briefing em `data/processed/market_briefing.json`, gerado em runtime
 
 ## Estrutura do Projeto
 
