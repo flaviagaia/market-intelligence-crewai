@@ -32,6 +32,24 @@ flowchart LR
     G --> I["Streamlit Interface"]
 ```
 
+## Topologia de Execução
+
+O pipeline foi estruturado para simular uma `crew` analítica com decomposição explícita de papéis, mesmo quando o runtime disponível é o `deterministic_fallback`.
+
+### Fases do fluxo
+
+1. `context selection`
+   - filtra `market_signals` e `competitors` por `sector` e `segment`
+   - aplica fallback progressivo quando a combinação não existe exatamente
+2. `agent-level analysis`
+   - cada papel produz uma saída parcial estruturada
+3. `score synthesis`
+   - agrega sinais positivos e negativos em um `opportunity_score`
+4. `executive consolidation`
+   - transforma os outputs em recomendação, resumo e próximos passos
+5. `artifact persistence`
+   - salva o briefing em [market_briefing.json](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/data/processed/market_briefing.json)
+
 ## Estrutura do Projeto
 
 - [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/main.py)
@@ -55,6 +73,19 @@ O ambiente local deste projeto não possui `CrewAI` instalado por padrão, entã
    - quando a biblioteca não está instalada, o projeto mantém a mesma arquitetura funcional e executa a análise com lógica determinística, preservando os papéis, a sequência e o contrato de saída.
 
 Essa estratégia deixa o MVP reproduzível localmente sem esconder a modelagem multiagente que seria usada em produção com o framework.
+
+### Mapeamento conceitual para CrewAI
+
+- `Agent`
+  - cada agente representa um papel analítico especializado
+- `Task`
+  - cada etapa corresponde a uma responsabilidade delimitada, com saída esperada
+- `Crew`
+  - a solução assume uma `crew` com cinco especialistas
+- `Process.sequential`
+  - o resumo executivo depende dos insumos produzidos pelos agentes anteriores
+
+Na prática, o código atual mantém a mesma semântica mesmo sem invocar uma LLM real.
 
 ## Modelo de Dados
 
@@ -82,6 +113,40 @@ Campos:
 - `weakness`
 - `pricing_tier`
 
+## Contrato do Artefato Final
+
+O briefing persistido em `JSON` segue uma estrutura estável para facilitar integração posterior com API, banco ou camada de visualização:
+
+```json
+{
+  "runtime_mode": "deterministic_fallback",
+  "process": "sequential",
+  "agent_count": 5,
+  "sector": "AI Operations",
+  "segment": "Mid-market SaaS",
+  "business_goal": "Assess whether this market is attractive for a focused entry strategy.",
+  "signals_evaluated": 3,
+  "competitors_evaluated": 3,
+  "opportunity_score": 6.38,
+  "research_agent_output": {},
+  "competitor_agent_output": {},
+  "trend_agent_output": {},
+  "risk_agent_output": {},
+  "executive_summary_agent_output": {}
+}
+```
+
+Campos críticos:
+
+- `runtime_mode`
+  - indica se o fluxo executou com `crewai` ou `deterministic_fallback`
+- `process`
+  - explicita o estilo de orquestração usado
+- `opportunity_score`
+  - score heurístico de atratividade
+- `*_agent_output`
+  - blocos analíticos independentes por papel
+
 ## Lógica Analítica
 
 ### Research Agent
@@ -103,6 +168,16 @@ Consolida tudo em:
 - `next_steps`
 - `confidence`
 
+## Estratégia de Seleção de Contexto
+
+O método `_select_context()` usa uma política simples de fallback:
+
+1. tenta o par exato `sector + segment`
+2. se vazio, usa apenas `sector`
+3. se ainda vazio, usa a base inteira
+
+Esse comportamento evita falha total em cenários de baixa cobertura e torna o MVP mais robusto para inputs fora do conjunto padrão.
+
 ## Opportunity Score
 
 O `opportunity score` é um score heurístico entre `0` e `10`:
@@ -112,6 +187,66 @@ O `opportunity score` é um score heurístico entre `0` e `10`:
 - produz uma leitura rápida da atratividade do mercado dentro do contexto demo
 
 Ele não deve ser lido como modelo estatístico supervisionado; aqui ele funciona como uma camada executiva de priorização.
+
+### Formulação usada
+
+O score atual segue esta lógica conceitual:
+
+```text
+opportunity_score =
+  clamp(
+    (media_demand_and_trend * 0.75)
+    + 2
+    - (media_risk * 0.25),
+    0,
+    10
+  )
+```
+
+Onde:
+
+- `media_demand_and_trend`
+  - média dos sinais classificados como `demand`, `adoption` e `trend`
+- `media_risk`
+  - média dos sinais classificados como `risk`
+
+Isso não pretende ser um modelo econométrico. É uma camada de decisão rápida para priorização executiva em um MVP.
+
+## Decisões de Implementação
+
+- `pandas`
+  - usado para filtragem, ordenação e serialização dos datasets demo
+- `dataclass`
+  - usada em `BriefingRequest` para explicitar o contrato de entrada do pipeline
+- `json persistence`
+  - torna a saída inspecionável, reproduzível e fácil de integrar
+- `Streamlit`
+  - funciona como interface técnica de auditoria do briefing
+- `CrewAI optional runtime`
+  - evita tornar o projeto inutilizável em ambientes sem o framework instalado
+
+## Interface Streamlit
+
+O app em [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/app.py) foi desenhado mais como `inspection console` do que como front-end comercial.
+
+Ele expõe:
+
+- configuração do briefing por `sector`, `segment` e `business_goal`
+- métricas de topo do runtime
+- saída de cada agente em `tabs`
+- visualização das bases usadas
+- artefato `JSON` persistido integralmente
+
+Esse desenho ajuda a equipe técnica a auditar o comportamento do pipeline sem depender apenas do código-fonte.
+
+## Validação
+
+O projeto já inclui uma suíte mínima em [tests/test_pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/tests/test_pipeline.py), cobrindo:
+
+- geração do briefing
+- presença dos campos centrais
+- integridade do score
+- presença da recomendação executiva
 
 ## Execução Local
 
@@ -143,6 +278,15 @@ Ao rodar com a configuração padrão:
 - `signals_evaluated`: `3`
 - `competitors_evaluated`: `3`
 - `opportunity_score`: `6.38`
+- `recommendation`: `Validate demand further before scaling.`
+
+## Limitações Conhecidas
+
+- base pequena e sintética
+- sem LLM real acoplada aos agentes
+- score heurístico, não supervisionado
+- ausência de séries temporais, pricing real e fontes externas
+- briefing orientado a demonstração arquitetural, não a decisão de investimento real
 
 ## Próximas Evoluções
 
@@ -182,3 +326,11 @@ The project supports two execution modes:
 - structured market signal processing;
 - executive summary generation;
 - reproducible Streamlit demo and persisted JSON output.
+
+## Additional Technical Highlights
+
+- stable JSON artifact contract for downstream integrations;
+- explicit sequential orchestration semantics;
+- scoped context selection with graceful fallback behavior;
+- heuristic opportunity scoring layer for executive prioritization;
+- inspectable outputs per agent role instead of a single opaque summary.
