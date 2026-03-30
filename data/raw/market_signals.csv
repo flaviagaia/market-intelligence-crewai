@@ -1,0 +1,10 @@
+sector,segment,signal_type,signal_label,intensity_score,impact_score,evidence
+AI Operations,Mid-market SaaS,demand,Rising agent automation demand,9,9,Teams are shifting manual workflows to agent-assisted operations and AI copilots.
+AI Operations,Mid-market SaaS,adoption,Fast experimentation cycles,8,8,Product teams want low-friction pilots before formal enterprise rollout.
+AI Operations,Mid-market SaaS,risk,Governance pressure,7,8,"Leaders demand observability, approvals, and traceability for AI-assisted decisions."
+Fintech Infrastructure,Enterprise,demand,Modernization of payment stacks,8,9,Large companies are replacing fragmented settlement and reconciliation workflows.
+Fintech Infrastructure,Enterprise,trend,Embedded finance integration,7,8,Product teams increasingly treat finance capabilities as composable APIs.
+Fintech Infrastructure,Enterprise,risk,High compliance overhead,8,9,Long procurement cycles and regulatory review slow rollout and expansion.
+Climate SaaS,SMB,demand,ESG reporting automation,7,8,SMBs need simpler reporting tools as supply-chain compliance expands.
+Climate SaaS,SMB,trend,Operational sustainability analytics,6,7,Customers want dashboards tied to cost savings rather than abstract ESG metrics.
+Climate SaaS,SMB,risk,Budget sensitivity,8,7,Smaller companies are cautious with recurring subscriptions for non-core tooling.

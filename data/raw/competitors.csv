@@ -1,0 +1,6 @@
+sector,segment,company,positioning,strength,weakness,pricing_tier
+AI Operations,Mid-market SaaS,OpsPilot,AI workflow orchestration for operations teams,Fast implementation and workflow templates,Shallow governance features for regulated decisions,Mid
+AI Operations,Mid-market SaaS,AgentFlow Cloud,Low-code multi-agent orchestration,Strong speed-to-prototype and integrations,Limited executive reporting and poor financial controls,Mid
+AI Operations,Mid-market SaaS,ControlLoop AI,AI governance and approval workflows,Clear compliance narrative and audit visibility,Longer onboarding and heavier enterprise-style setup,High
+Fintech Infrastructure,Enterprise,LedgerMesh,Unified reconciliation platform,Deep finance process coverage,Slow implementation and high services dependency,High
+Climate SaaS,SMB,CarbonCanvas,Simple ESG dashboards for SMBs,Friendly UX and faster activation,Weak benchmarking and limited integrations,Low
