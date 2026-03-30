@@ -16,6 +16,10 @@ Para isso, o pipeline estrutura a análise em cinco papéis:
 
 Cada agente entrega uma fatia específica da análise, e a camada final consolida o briefing executivo com `opportunity score`, recomendação e próximos passos.
 
+## Interface
+
+![Interface do briefing de mercado](assets/market_crewai.jpg)
+
 ## Arquitetura
 
 ```mermaid
@@ -301,6 +305,10 @@ Ao rodar com a configuração padrão:
 # English Version
 
 `Market Intelligence CrewAI` is a multi-agent MVP for generating market briefing reports from structured signals covering demand, competition, trends, and risk.
+
+## Interface
+
+![Market intelligence interface](assets/market_crewai.jpg)
 
 The solution is designed to demonstrate a `CrewAI`-style architecture with specialized agents:
 
