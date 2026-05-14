@@ -56,15 +56,15 @@ O pipeline foi estruturado para simular uma `crew` analítica com decomposição
 
 ## Estrutura do Projeto
 
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/main.py)
+- [main.py](main.py)
   - executa o pipeline ponta a ponta e imprime o resumo principal.
-- [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/app.py)
+- [app.py](app.py)
   - interface técnica em Streamlit para explorar o briefing e as saídas dos agentes.
-- [src/pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/src/pipeline.py)
+- [src/pipeline.py](src/pipeline.py)
   - orquestra o fluxo multiagente, gera o `briefing` e persiste o artefato.
-- [src/sample_data.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/src/sample_data.py)
+- [src/sample_data.py](src/sample_data.py)
   - cria e carrega os datasets demo.
-- [tests/test_pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/tests/test_pipeline.py)
+- [tests/test_pipeline.py](tests/test_pipeline.py)
   - valida a integridade mínima do pipeline.
 
 ## Como o CrewAI entra na solução
@@ -231,7 +231,7 @@ Isso não pretende ser um modelo econométrico. É uma camada de decisão rápid
 
 ## Interface Streamlit
 
-O app em [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/app.py) foi desenhado mais como `inspection console` do que como front-end comercial.
+O app em [app.py](app.py) foi desenhado mais como `inspection console` do que como front-end comercial.
 
 Ele expõe:
 
@@ -245,7 +245,7 @@ Esse desenho ajuda a equipe técnica a auditar o comportamento do pipeline sem d
 
 ## Validação
 
-O projeto já inclui uma suíte mínima em [tests/test_pipeline.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/market-intelligence-crewai/tests/test_pipeline.py), cobrindo:
+O projeto já inclui uma suíte mínima em [tests/test_pipeline.py](tests/test_pipeline.py), cobrindo:
 
 - geração do briefing
 - presença dos campos centrais
